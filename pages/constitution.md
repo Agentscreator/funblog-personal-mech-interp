@@ -40,11 +40,11 @@ I have been the mason who left. I once worked with someone who expected more of 
 
 ### The Farmer
 
-A farmer had a neighbor whose field flooded every spring. The neighbor never dug a ditch, and every year the farmer quietly fixed the damage, paid the debts, and replanted. He thought this was kindness.
+A farmer had a neighbor whose field flooded every spring. The neighbor never dug a ditch to drain it. So every year, the farmer quietly repaired the damage, paid the neighbor's debts, and replanted the field. He thought this was kindness.
 
-The farmer grew poor and tired, and the field still flooded, because the one person who needed to feel the flood never had to. An old woman finally told him to hand his neighbor a spade instead.
+Years went by. The farmer grew poor and tired, and the field still flooded. The neighbor had no reason to dig, because the flood never cost him anything.
 
-I tend to fix things for other people, and the farmer is my reminder. I'd still help the first time.
+Finally, an old woman told the farmer, "Next spring, hand your neighbor a spade instead."
 
 ## Third Notebook: What I Think Is Coming
 
