@@ -239,13 +239,18 @@ def inline_md(s):
     s = escape_text(s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"\*(.+?)\*", r"<em>\1</em>", s)
-    return re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)", r'<a href="\2" rel="noopener">\1</a>', s)
+    return re.sub(r"\[([^\]]+)\]\(((?:https?://|mailto:)[^\s)]+)\)", r'<a href="\2" rel="noopener">\1</a>', s)
 
 
 def md_html(body):
-    """Blank-line-separated paragraphs, `## ` headings, `*em*`, `**strong**`, `[text](url)`."""
+    """Blank-line-separated paragraphs, `## ` headings, `*em*`, `**strong**`, `[text](url)`,
+    and numbered lists (`1. ` on every line)."""
     blocks = []
     for b in re.split(r"\n\s*\n", body.strip()):
+        lines = b.splitlines()
+        if all(re.match(r"\d+\. ", line) for line in lines):
+            blocks.append("<ol>" + "".join(f"<li>{inline_md(line.split('. ', 1)[1])}</li>" for line in lines) + "</ol>")
+            continue
         b = " ".join(b.split())
         m = re.match(r"(#{2,4}) (.*)", b)
         blocks.append(f"<h{len(m[1])}>{inline_md(m[2])}</h{len(m[1])}>" if m else f"<p>{inline_md(b)}</p>")

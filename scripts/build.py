@@ -17,12 +17,14 @@ CONFIG = json.loads((ROOT / "config.json").read_text())
 CSS = ROOT / "scripts" / "style.css"
 # Standalone pages linked in the header, not posts: never ranked, shelved, or searched.
 CONSTITUTION = ROOT / "pages" / "constitution.md"
+POLICY = ROOT / "pages" / "interpersonal-access-policy.md"
+APPEAL = ROOT / "pages" / "appeal.md"  # folded under the policy title
 PIANO = ROOT / "pages" / "piano.jpg"
 # GitHub Pages lets browsers cache every file for 10 minutes, so right after a deploy a phone can mix
 # old and new pages. Every internal link carries this build id, so each deploy gets fresh URLs and
 # all pages reached from one page come from the same build.
 BUILD = hashlib.sha256(b"".join(f.read_bytes() for f in [
-    Path(__file__), CSS, CONSTITUTION, PIANO, ROOT / "config.json", ROOT / "data" / "posts.json",
+    Path(__file__), CSS, CONSTITUTION, POLICY, APPEAL, PIANO, ROOT / "config.json", ROOT / "data" / "posts.json",
     ROOT / "data" / "scores.json", ROOT / "data" / "overrides.json", ROOT / "data" / "rankings.json"])).hexdigest()[:8]
 # Old URLs that people may have bookmarked or shared.
 REDIRECTS = {"personal.html": "index.html"}
@@ -404,11 +406,24 @@ def build_constitution():
   <div class="prose">
   <figure><img src="{link("", "piano.jpg")}" width="1394" height="1162" alt="Two small boys side by side at an upright piano, both reaching for the keys">
   <figcaption>My brother and me at the piano, about four years old.</figcaption></figure>
-  {md_html(CONSTITUTION.read_text())}</div>
+  {md_html(CONSTITUTION.read_text())}
+  <p class="related">See also: <a href="{link("", "interpersonal-access-policy.html")}">Interpersonal Access Policy</a></p></div>
 </article>"""
     return page(f"Constitution · {CONFIG['site_title']}", body,
                 description="What I believe: how I spend my effort, how I treat people, and what I think is coming.",
                 canonical=f"{CONFIG['base_url'].rstrip('/')}/constitution.html")
+
+
+def build_policy():
+    body = f"""<article class="constitution">
+  <a class="shelf" href="{link("", "constitution.html")}">Constitution</a>
+  <h1>Interpersonal Access Policy</h1>
+  <details class="appeal"><summary>Click here for instructions on making an appeal</summary><div class="prose">{md_html(APPEAL.read_text())}</div></details>
+  <div class="prose">{md_html(POLICY.read_text())}</div>
+</article>"""
+    return page(f"Interpersonal Access Policy · {CONFIG['site_title']}", body,
+                description="How access to my personal communication channels is granted, limited, or withdrawn.",
+                canonical=f"{CONFIG['base_url'].rstrip('/')}/interpersonal-access-policy.html")
 
 
 def main():
@@ -424,6 +439,7 @@ def main():
         (OUT / href).write_text(publications(groups, key))
     shutil.copy(PIANO, OUT / PIANO.name)
     (OUT / "constitution.html").write_text(build_constitution())
+    (OUT / "interpersonal-access-policy.html").write_text(build_policy())
     for old, new in REDIRECTS.items():
         new = link("", new)
         (OUT / old).write_text(f'<!doctype html><meta charset="utf-8"><title>Moved</title>'

@@ -109,6 +109,20 @@ article h1 { font-size: 2.1rem; }
 .constitution .prose h2 { font-size: 1.5rem; margin-top: 2.4em; padding-bottom: 6px; border-bottom: 1px dashed var(--rule); }
 .constitution .prose h3 { margin-top: 1.8em; }
 
+.constitution .prose > h2:first-child { margin-top: 0; }
+.constitution .related { margin-top: 2em; padding-top: 1em; border-top: 1px solid var(--hair); }
+
+/* Appeal instructions: a small button, like Abstract and BibTeX, until opened. */
+.appeal { font-size: 0.95rem; }
+.appeal summary { display: inline-block; padding: 4px 12px; border: 1px solid var(--fg); font: 0.88rem var(--sans); cursor: pointer; list-style: none; }
+.appeal summary::-webkit-details-marker { display: none; }
+.appeal summary::after { content: " +"; }
+.appeal[open] summary::after { content: " \2212"; }
+.appeal summary:hover, .appeal[open] summary { background: var(--fg); color: var(--bg); }
+.appeal summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.constitution .appeal .prose { margin: 12px 0 0; padding: 14px 16px; border-left: 2px solid var(--fg); background: #f6f6f6; }
+.constitution .appeal .prose > :last-child { margin-bottom: 0; }
+
 /* Newer / older within the shelf. */
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 48px; }
 .pager a { display: block; padding: 14px 16px; border: 1px solid var(--fg); text-decoration: none; }

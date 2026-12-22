@@ -75,7 +75,9 @@ the corpus has grown a lot.
 - `native/<slug>.md` holds posts written only for this site (`title:`/`date:` lines, a blank line,
   then paragraphs and `## ` headings). fetch.py adds them with source `site`.
 - `pages/constitution.md` (plus `pages/piano.jpg`) is the Constitution page linked beside GitHub in the
-  header. It is not a post: never rank it, shelve it or add it to search.
+  header. `pages/interpersonal-access-policy.md` is linked from the end of it,
+  with `pages/appeal.md` folded under its title. Neither is a post: never
+  rank them, shelve them or add them to search.
 - `scripts/rank.py` writes `data/scores.json` with quality (from rankings.json, or the shelf median
   if unread) plus trending (engagement decayed by age). It needs no API key.
 - `scripts/build.py` turns everything into a static site in `site/`.
