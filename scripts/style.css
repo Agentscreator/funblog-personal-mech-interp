@@ -29,13 +29,10 @@ sup { font-size: 0.7em; line-height: 0; }
 .legend .mark { display: inline-block; min-width: 0.7em; font-size: 1.15rem; line-height: 1; vertical-align: -0.1em; }
 ul { list-style: none; padding: 0; margin: 0; }
 
-/* Header: home link, contact links. */
+/* Header: home link, profile links. */
 header { margin-bottom: 40px; font: 0.9rem/1.6 var(--sans); }
 .home { font-family: var(--mono); font-weight: 600; text-decoration: none; }
 .links { margin: 4px 0 0; color: var(--muted); }
-/* Hidden until "Contact" is tapped; the huge scroll margin keeps the page from jumping. */
-.contact { display: none; margin: 4px 0 0; scroll-margin-top: 100vh; }
-.contact:target { display: block; }
 
 /* Title, author legend, section index. */
 h1 { font: 600 2.4rem/1.15 var(--serif); letter-spacing: -0.01em; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px solid var(--rule); }
@@ -102,6 +99,15 @@ article h1 { font-size: 2.1rem; }
 .prose hr { border: 0; text-align: center; margin: 2em 0; }
 .prose hr::after { content: "·  ·  ·"; }
 .prose pre { overflow-x: auto; font: 0.82rem var(--mono); background: #f6f6f6; padding: 12px; }
+
+/* Constitution page: notebooks are a level above the pieces inside them. */
+.constitution .prose { margin-top: 24px; padding-top: 0; border-top: 0; }
+/* The photo is framed like a mounted print: thin black line, white mat, centred caption. */
+.constitution figure { width: 340px; max-width: 80%; margin: 32px auto 40px; text-align: center; }
+.constitution figure img { display: block; width: 100%; padding: 10px; border: 1px solid var(--fg); background: var(--bg); }
+.constitution figcaption { margin-top: 10px; font: italic 0.92rem/1.4 var(--serif); }
+.constitution .prose h2 { font-size: 1.5rem; margin-top: 2.4em; padding-bottom: 6px; border-bottom: 1px dashed var(--rule); }
+.constitution .prose h3 { margin-top: 1.8em; }
 
 /* Newer / older within the shelf. */
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 48px; }

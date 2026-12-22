@@ -241,6 +241,16 @@ def inline_md(s):
     return re.sub(r"\*(.+?)\*", r"<em>\1</em>", s)
 
 
+def md_html(body):
+    """Blank-line-separated paragraphs, `## ` headings, `*em*`, `**strong**`."""
+    blocks = []
+    for b in re.split(r"\n\s*\n", body.strip()):
+        b = " ".join(b.split())
+        m = re.match(r"(#{2,4}) (.*)", b)
+        blocks.append(f"<h{len(m[1])}>{inline_md(m[2])}</h{len(m[1])}>" if m else f"<p>{inline_md(b)}</p>")
+    return "".join(blocks)
+
+
 def load_native():
     """Posts written for this site only: native/<slug>.md.
 
@@ -252,12 +262,7 @@ def load_native():
         head, _, body = f.read_text().partition("\n\n")
         meta = dict(line.split(":", 1) for line in head.splitlines() if ":" in line)
         meta = {k.strip(): v.strip() for k, v in meta.items()}
-        blocks = []
-        for b in re.split(r"\n\s*\n", body.strip()):
-            b = " ".join(b.split())
-            m = re.match(r"(#{2,4}) (.*)", b)
-            blocks.append(f"<h{len(m[1])}>{inline_md(m[2])}</h{len(m[1])}>" if m else f"<p>{inline_md(b)}</p>")
-        html = "".join(blocks)
+        html = md_html(body)
         posts.append({
             "id": f"site-{f.stem}",
             "source": "site",

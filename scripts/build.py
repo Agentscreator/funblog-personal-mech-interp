@@ -9,15 +9,20 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlparse
 
+from fetch import md_html
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site"
 CONFIG = json.loads((ROOT / "config.json").read_text())
 CSS = ROOT / "scripts" / "style.css"
+# Standalone pages linked in the header, not posts: never ranked, shelved, or searched.
+CONSTITUTION = ROOT / "pages" / "constitution.md"
+PIANO = ROOT / "pages" / "piano.jpg"
 # GitHub Pages lets browsers cache every file for 10 minutes, so right after a deploy a phone can mix
 # old and new pages. Every internal link carries this build id, so each deploy gets fresh URLs and
 # all pages reached from one page come from the same build.
 BUILD = hashlib.sha256(b"".join(f.read_bytes() for f in [
-    Path(__file__), CSS, ROOT / "config.json", ROOT / "data" / "posts.json",
+    Path(__file__), CSS, CONSTITUTION, PIANO, ROOT / "config.json", ROOT / "data" / "posts.json",
     ROOT / "data" / "scores.json", ROOT / "data" / "overrides.json", ROOT / "data" / "rankings.json"])).hexdigest()[:8]
 # Old URLs that people may have bookmarked or shared.
 REDIRECTS = {"personal.html": "index.html"}
@@ -154,9 +159,9 @@ def link(rel, href):
 def page(title, body, *, description="", canonical="", depth=0, rel=None):
     rel = "../" * depth if rel is None else rel
     canon = f'<link rel="canonical" href="{escape(canonical)}">' if canonical else ""
-    email = escape(CONFIG["email"])
-    links = " · ".join(['<a href="#contact">Contact</a>'] + [
-        f'<a href="{escape(u)}" rel="me noopener">{escape(n)}</a>' for n, u in CONFIG["links"].items()])
+    links = " · ".join([
+        f'<a href="{escape(u)}" rel="me noopener">{escape(n)}</a>' for n, u in CONFIG["links"].items()] + [
+        f'<a href="{link(rel, "constitution.html")}">Constitution</a>'])
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -173,7 +178,6 @@ def page(title, body, *, description="", canonical="", depth=0, rel=None):
 <header>
   <a class="home" href="{link(rel, "index.html")}">joshua/</a>
   <p class="links">{links}</p>
-  <p class="contact" id="contact">Say hi: <a href="mailto:{email}">{email}</a></p>
 </header>
 {body}
 </main>
@@ -394,6 +398,19 @@ def build_post(p, prev, nxt, books=()):
                 description=p["blurb"], canonical=p["url"], depth=1)
 
 
+def build_constitution():
+    body = f"""<article class="constitution">
+  <h1>Constitution</h1>
+  <div class="prose">
+  <figure><img src="{link("", "piano.jpg")}" width="1394" height="1162" alt="Two small boys side by side at an upright piano, both reaching for the keys">
+  <figcaption>My brother and me at the piano, about four years old.</figcaption></figure>
+  {md_html(CONSTITUTION.read_text())}</div>
+</article>"""
+    return page(f"Constitution · {CONFIG['site_title']}", body,
+                description="What I believe: how I spend my effort, how I treat people, and what I think is coming.",
+                canonical=f"{CONFIG['base_url'].rstrip('/')}/constitution.html")
+
+
 def main():
     posts = load()
     if OUT.exists():
@@ -405,6 +422,8 @@ def main():
     groups = {"selected": featured(posts), **{cat: shelf(posts, cat) for cat in SECTIONS}}
     for key, _, href, _ in PAGES:
         (OUT / href).write_text(publications(groups, key))
+    shutil.copy(PIANO, OUT / PIANO.name)
+    (OUT / "constitution.html").write_text(build_constitution())
     for old, new in REDIRECTS.items():
         new = link("", new)
         (OUT / old).write_text(f'<!doctype html><meta charset="utf-8"><title>Moved</title>'

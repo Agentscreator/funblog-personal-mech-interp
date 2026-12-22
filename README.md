@@ -33,7 +33,7 @@ It needs no API key and costs nothing to run.
   ```
   The fields are `pin` (always listed first, and can be featured), `hide`, `boost` (± points),
   `category` and `blurb`.
-- **Site settings** such as title, tagline, contact email, links and the number of featured posts
+- **Site settings** such as title, tagline, links and the number of featured posts
   are in `config.json`.
 
 ## Running it
