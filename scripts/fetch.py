@@ -238,11 +238,12 @@ def fetch_substack_api(sub):
 def inline_md(s):
     s = escape_text(s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
-    return re.sub(r"\*(.+?)\*", r"<em>\1</em>", s)
+    s = re.sub(r"\*(.+?)\*", r"<em>\1</em>", s)
+    return re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)", r'<a href="\2" rel="noopener">\1</a>', s)
 
 
 def md_html(body):
-    """Blank-line-separated paragraphs, `## ` headings, `*em*`, `**strong**`."""
+    """Blank-line-separated paragraphs, `## ` headings, `*em*`, `**strong**`, `[text](url)`."""
     blocks = []
     for b in re.split(r"\n\s*\n", body.strip()):
         b = " ".join(b.split())

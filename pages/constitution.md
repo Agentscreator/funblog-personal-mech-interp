@@ -44,7 +44,7 @@ A farmer had a neighbor whose field flooded every spring. The neighbor never dug
 
 The farmer grew poor and tired, and the field still flooded, because the one person who needed to feel the flood never had to. An old woman finally told him to hand his neighbor a spade instead.
 
-I tend to fix things for other people, and the farmer is my reminder. I'd still help the first time. Now I watch how a person handles hearing no.
+I tend to fix things for other people, and the farmer is my reminder. I'd still help the first time.
 
 ## Third Notebook: What I Think Is Coming
 
@@ -54,7 +54,7 @@ My claim has two parts. For the next several years, two things rise together: th
 
 A village once tested its coins by biting them. Then forgers made coins nobody could tell apart. Every deal needed a check, and the checks cost more than the deals.
 
-This has already started in small ways. In early 2024, a finance worker at the engineering firm Arup joined a video call with what looked like the company's CFO and colleagues. Everyone else on the call was a deepfake. He sent about $25.6 million across 15 transfers before anyone found out. In October 2024, a US rule against fake reviews, including AI generated ones, took effect.
+This has already started in small ways. In early 2024, a finance worker at the engineering firm Arup [joined a video call](https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk/index.html) with what looked like the company's CFO and colleagues. Everyone else on the call was a deepfake. He sent [about $25.6 million across 15 transfers](https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/) before anyone found out. In October 2024, a [US rule against fake reviews](https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials), including AI generated ones, [took effect](https://www.federalregister.gov/documents/2024/08/22/2024-18519/trade-regulation-rule-on-the-use-of-consumer-reviews-and-testimonials).
 
 ### The Weigher and the Baker
 
@@ -66,23 +66,23 @@ The weigher did well and the baker didn't, and they were equally honest. The dif
 
 ### Two Bridges That Were Really Built
 
-**Credit reports.** Before them, lending ran on reputation and letters of introduction. In 1841, a New York merchant named Lewis Tappan, who had nearly gone bankrupt in the Panic of 1837, started the Mercantile Agency to sell reports on distant merchants. It solved a real problem, and it also became a new gatekeeper. A 2015 CFPB report found that about 26 million American adults had no credit record at all, and another 19 million had records too thin to score. That is almost one in five adults. A person with no file is a stranger to a system built for strangers.
+**Credit reports.** Before them, lending ran on reputation and letters of introduction. In 1841, a New York merchant named Lewis Tappan, who had [nearly gone bankrupt in the Panic of 1837](https://www.pbs.org/wgbh/theymadeamerica/whomade/tappan_hi.html), started the [Mercantile Agency](https://www.library.hbs.edu/hc/credit/credit3b.html) to sell reports on distant merchants. It solved a real problem, and it also became a new gatekeeper. A [2015 CFPB report](https://www.consumerfinance.gov/data-research/research-reports/data-point-credit-invisibles/), [corrected in 2025](https://files.consumerfinance.gov/f/documents/cfpb_update-credit-invisibles-estimate_2025-06.pdf), found that in 2010 about 13.5 million American adults had no credit record at all, and another 29.7 million had records that couldn't be scored. That was almost one in five adults. A person with no file is a stranger to a system built for strangers.
 
-**Audits.** In 1934, Congress required public companies to have their statements checked by independent accountants. A company's own word was replaced by an outside firm with something to lose. Then came Enron. Its auditor, Arthur Andersen, was one of five national firms, and it also earned large consulting fees from companies it audited. Enron's failure wiped out more than $2 billion in pension assets and tens of thousands of jobs, including at Andersen itself. In 2002, Congress passed the Sarbanes Oxley Act, which created a board to watch the auditors.
+**Audits.** In 1934, [Congress required](https://www.law.cornell.edu/uscode/text/15/78m) public companies to have their statements checked by independent accountants. A company's own word was replaced by an outside firm with something to lose. Then came Enron. Its auditor, Arthur Andersen, was one of five national firms, and it also earned [large consulting fees](https://en.wikipedia.org/wiki/Enron_scandal) from companies it audited. Enron's failure wiped out [more than $2 billion in pension assets](https://www.history.com/this-day-in-history/december-2/enron-files-for-bankruptcy) and tens of thousands of jobs, including at Andersen itself. In 2002, Congress passed the [Sarbanes Oxley Act](https://www.law.cornell.edu/wex/sarbanes-oxley_act), which created [a board to watch the auditors](https://www.investor.gov/introduction-investing/investing-basics/glossary/public-company-accounting-oversight-board-pcaob).
 
 In both cases, the premium didn't vanish. It moved from a person's word to an institution that kept records and could be held liable. In both cases, some people were left out, and in one the institution failed.
 
-I expect the AI version to go the same way: signed proof of who made what, insurance for AI assisted work, and reputation systems with real stakes. The best case against me is that faking can stay cheaper than checking for a very long time, and the bridge may never be finished.
+I expect the AI version to go the same way: [signed proof of who made what](https://spec.c2pa.org/specifications/specifications/2.3/specs/C2PA_Specification), insurance for AI assisted work, and reputation systems with real stakes. The best case against me is that faking can stay cheaper than checking for a very long time, and the bridge may never be finished.
 
 ### What I Do About It
 
-Besides the dated predictions and the list of my mistakes, there is a second reason this matters to me. Interpretability research is a way to check what an AI system is doing without taking its word for it. In a world short on things we can verify, that kind of work seems worth doing.
+Besides the dated predictions and the list of my mistakes, there is a second reason this matters to me. [Interpretability research](https://arxiv.org/abs/2501.16496) is a way to check what an AI system is doing without taking its word for it. In a world short on things we can verify, that kind of work seems worth doing.
 
 ## Postscript: Where I Could Be Wrong
 
 I will mark each of these as held or failed when its date arrives.
 
-**The squeeze is mild.** In US government wage data, the median pay of accountants and auditors, lawyers, and compliance officers, relative to all jobs, is no higher in May 2030 than in May 2025.
+**The squeeze is mild.** In [US government wage data](https://www.bls.gov/oes/), the median pay of accountants and auditors, lawyers, and compliance officers, relative to all jobs, is no higher in May 2030 than in May 2025.
 
 **The bridge never gets built.** By 2045, fewer than half of images and videos on the five biggest platforms carry signed proof of origin.
 
